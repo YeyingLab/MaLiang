@@ -10,8 +10,8 @@
 <br><sup>\*</sup>Equal contribution · <sup>♢</sup>Corresponding author and project leader
 
 [![Project Page](https://img.shields.io/badge/Project-Page-4b8bbe.svg)](https://sylvana20.github.io/maliang/)
-[![Model](https://img.shields.io/badge/%F0%9F%A4%97-Model-ffcc4d.svg)](https://huggingface.co/15y6u87/MaLiang)
-[![Data](https://img.shields.io/badge/%F0%9F%A4%97-Data-ffcc4d.svg)](https://huggingface.co/datasets/15y6u87/MaLiang-Data)
+[![Model](https://img.shields.io/badge/%F0%9F%A4%97-Model-ffcc4d.svg)](https://huggingface.co/YeyingLab/MaLiang)
+[![Data](https://img.shields.io/badge/%F0%9F%A4%97-Data-ffcc4d.svg)](https://huggingface.co/datasets/YeyingLab/MaLiang-Data)
 [![Code License](https://img.shields.io/badge/code-Apache%202.0-green.svg)](LICENSE)
 [![Weights License](https://img.shields.io/badge/weights%20%26%20data-research%20only-lightgrey.svg)](#-license)
 
@@ -77,11 +77,11 @@ and the model paints.
 ## 📦 Model zoo
 
 All checkpoints are bf16 safetensors, `vocab=parts_fx`, resolution 832×480, released for research use only and hosted on
-[Hugging Face](https://huggingface.co/15y6u87/MaLiang):
+[Hugging Face](https://huggingface.co/YeyingLab/MaLiang):
 
 ```bash
 pip install -U huggingface_hub
-hf download 15y6u87/MaLiang --local-dir models
+hf download YeyingLab/MaLiang --local-dir models
 cd models && sha256sum -c models.sha256 && cd ..
 ```
 
@@ -164,7 +164,7 @@ export DIFFSYNTH_SKIP_DOWNLOAD=True
 
 <div align="center"><img src="assets/readme/dataset.jpg" width="100%"><br><em>Training data: 256 recordings in 10 Unreal Engine scenes, labelled per frame and cut into 81-frame clips.</em></div>
 
-Download the raw game recordings ([`15y6u87/MaLiang-Data`](https://huggingface.co/datasets/15y6u87/MaLiang-Data), 482 GB) and the Wan2.2 base model, then
+Download the raw game recordings ([`YeyingLab/MaLiang-Data`](https://huggingface.co/datasets/YeyingLab/MaLiang-Data), 482 GB) and the Wan2.2 base model, then
 prepare the fxcond_v1 training data.
 
 | Property | Value |
@@ -382,7 +382,7 @@ The arXiv entry will be added once the paper is public.
 
 ## 📥 Downloads
 
-- **Checkpoints:** [`15y6u87/MaLiang`](https://huggingface.co/15y6u87/MaLiang) on Hugging Face (`hf download 15y6u87/MaLiang --local-dir models`).
+- **Checkpoints:** [`YeyingLab/MaLiang`](https://huggingface.co/YeyingLab/MaLiang) on Hugging Face (`hf download YeyingLab/MaLiang --local-dir models`).
   The same five files are also kept as 26 parts in [release v1.0-models](https://github.com/YeyingLab/MaLiang/releases/tag/v1.0-models) (`bash scripts/download_models.sh`).
-- **Training data:** [`15y6u87/MaLiang-Data`](https://huggingface.co/datasets/15y6u87/MaLiang-Data) on Hugging Face (raw recordings, research use only).
+- **Training data:** [`YeyingLab/MaLiang-Data`](https://huggingface.co/datasets/YeyingLab/MaLiang-Data) on Hugging Face (raw recordings, research use only).
 - **Code + assets:** [release v1.0](https://github.com/YeyingLab/MaLiang/releases/tag/v1.0) (`maliang-v1-code.zip`, `maliang-v1-code+assets.zip`).

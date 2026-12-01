@@ -14,6 +14,9 @@ Scores (frames >= E0, frame-level, segmenter = metrics/seg_b2/final):
   latency       first frame >= E0 whose edit_acc reaches 50 % of the final level; reported in frames and in ms
                 (cells x measured DiT ms/cell).
   keep_lpips / keep_psnr   edited vs base run outside the edit mask dilated by 24 px (unedited region preserved?).
+A frame is scored only if the edit covers at least 50 pixels; an edit whose region is never visible in the last 8 cells
+gets edit_acc = baseline_acc = NaN and is left out of the class-score means. summary.json reports both n (edits run) and
+n_scored (edits with a class score); the paper's Table S5 "All" row is the add+remove group over n_scored edits.
 Usage: exp4_edit.py --ckpt CK --out DIR [--n 50] [--vae tae]"""
 
 import os as _mos
@@ -185,10 +188,13 @@ def main():
         VIZ.write_video(f"{od}/base.mp4", gens["base"]); VIZ.write_video(f"{od}/edited.mp4", gens["edited"])
         res.append(r); print(j, cid, {k: r[k] for k in ("kind", "edit_acc", "baseline_acc", "latency_frames", "keep_psnr", "keep_lpips")}, flush=True)
     agg = {}
-    for kind in ("add", "ground", "remove", "all"):
-        rr = [r for r in res if kind == "all" or r["kind"] == kind]
+    groups = {"add": ("add",), "ground": ("ground",), "remove": ("remove",), "add+remove": ("add", "remove"),
+              "all": ("add", "ground", "remove")}
+    for kind, kinds in groups.items():
+        rr = [r for r in res if r["kind"] in kinds]
         if rr:
-            agg[kind] = dict(n=len(rr), edit_acc=float(np.nanmean([r["edit_acc"] for r in rr])),
+            agg[kind] = dict(n=len(rr), n_scored=sum(bool(np.isfinite(r["edit_acc"])) for r in rr),
+                             edit_acc=float(np.nanmean([r["edit_acc"] for r in rr])),
                              baseline_acc=float(np.nanmean([r["baseline_acc"] for r in rr])),
                              latency_frames=float(np.mean([r["latency_frames"] for r in rr if r["latency_frames"] is not None] or [np.nan])),
                              latency_ms=float(np.mean([r["latency_ms"] for r in rr if r["latency_ms"] is not None] or [np.nan])),

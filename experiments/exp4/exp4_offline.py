@@ -68,11 +68,15 @@ def main():
         VIZ.write_video(f"{od}/edited.mp4", ed)
         res.append(r); print(cid, {k: r[k] for k in ("kind", "edit_acc", "baseline_acc", "keep_psnr")}, flush=True)
     agg = {}
-    for kind in ("add", "ground", "remove", "all"):
-        rr = [r for r in res if kind == "all" or r["kind"] == kind]
+    groups = {"add": ("add",), "ground": ("ground",), "remove": ("remove",), "add+remove": ("add", "remove"),
+              "all": ("add", "ground", "remove")}
+    for kind, kinds in groups.items():
+        rr = [r for r in res if r["kind"] in kinds]
         if rr:
+            # n: edits run; n_scored: edits with a class score (region of at least 50 px visible at the end)
             agg[kind] = {k: float(np.nanmean([r[k] if r[k] is not None else np.nan for r in rr]))
-                         for k in ("edit_acc", "baseline_acc", "keep_psnr", "keep_lpips")} | {"n": len(rr)}
+                         for k in ("edit_acc", "baseline_acc", "keep_psnr", "keep_lpips")} | {
+                "n": len(rr), "n_scored": sum(r["edit_acc"] is not None and bool(np.isfinite(r["edit_acc"])) for r in rr)}
     json.dump(dict(variant=args.variant, ckpt=args.ckpt, summary=agg), open(f"{args.out}/summary.json", "w"), indent=1)
     print(json.dumps(agg, indent=1))
 
